@@ -12,12 +12,12 @@ env:
 jobs:
   job:
     name: Check for updates
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-24.04
 
     if: github.event.repository.owner.id == github.event.sender.id
     steps:
       - name: Download source code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           repository: ${{ env.REPO }}
           ref: ${{ env.REPO_BRANCH }}
@@ -32,7 +32,7 @@ jobs:
 
       - name: Read cache hash
         id: read-cache
-        uses: actions/cache@v2
+        uses: actions/cache@v4
         with:
           path: hash.cache
           key: commit-${{ env.LATEST_HASH }}
@@ -44,7 +44,7 @@ jobs:
 
       - name: Trigger build
         if: success() && steps.read-cache.outputs.cache-hit != 'true'
-        uses: peter-evans/repository-dispatch@v1
+        uses: peter-evans/repository-dispatch@v2
         with:
           token: ${{ secrets.ACCESS_TOKEN }}
           event-type: updated

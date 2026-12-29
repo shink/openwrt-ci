@@ -6,7 +6,9 @@ OpenWrt firmware based on [Lean's OpenWrt](https://github.com/coolsnowwolf/lede)
 
 - [fw876/helloworld](https://github.com/fw876/helloworld)
 
-- [xiaorouji/openwrt-passwall](https://github.com/xiaorouji/openwrt-passwall)
+- [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)
+
+- [Openwrt-Passwall/openwrt-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)
 
 - [vernesong/OpenClash](https://github.com/vernesong/OpenClash)
 
