@@ -18,4 +18,4 @@ OpenWrt firmware based on [Lean's OpenWrt](https://github.com/coolsnowwolf/lede)
 
 ## Config
 
-- Default IP: [192.168.123.1](http://192.168.123.1)
+- Default IP: [192.168.2.2](http://192.168.2.2)
