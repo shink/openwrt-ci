@@ -151,3 +151,35 @@ jobs:
           title: Compilation job is over
           body: "device: ${{ matrix.device }}"
           url: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+  release:
+    name: Publish to Release
+    runs-on: ubuntu-24.04
+    needs:
+      - build
+    permissions:
+      contents: write
+    if: github.event_name == 'release' && github.event.action == 'published'
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: release-assets/
+          merge-multiple: true
+
+      - name: Zip firmware
+        run: |
+          cd release-assets
+          for d in */; do
+            [ -d "$d" ] || continue
+            name="${d%/}"
+            device=$(echo "$name" | sed -E 's/^openwrt_firmware_(.+)_[0-9]{14}$/\1/')
+            zip -r "openwrt_${device}.zip" "$name"
+          done
+          ls -lh
+
+      - name: Upload to Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ github.event.release.tag_name }}" release-assets/*.zip --clobber
