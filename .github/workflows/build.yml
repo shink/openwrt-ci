@@ -131,14 +131,14 @@ jobs:
 
       - name: Upload bin directory
         if: success() && env.UPLOAD_BIN == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openwrt_bin_${{ matrix.device }}_${{ env.FILE_DATE }}
           path: ${{ matrix.working_dir }}/openwrt/bin
 
       - name: Upload firmware directory
         if: success() && env.UPLOAD_FIRMWARE == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: openwrt_firmware_${{ matrix.device }}_${{ env.FILE_DATE }}
           path: ${{ env.FIRMWARE_PATH }}
