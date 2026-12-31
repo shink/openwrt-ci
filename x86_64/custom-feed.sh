@@ -1,9 +1,5 @@
 #!/bin/bash
 
-# import ssr-plus feeds
-sed -i "/helloworld/d" feeds.conf.default
-echo "src-git helloworld https://github.com/fw876/helloworld.git" >> feeds.conf.default
-
 # import passwall2 feeds
 sed -i "/passwall2 /d" feeds.conf.default
 echo "src-git passwall2 https://github.com/Openwrt-Passwall/openwrt-passwall2.git" >> feeds.conf.default

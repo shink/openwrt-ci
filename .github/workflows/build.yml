@@ -71,7 +71,7 @@ jobs:
           fetch-depth: 1
 
       - name: Cache ccache
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ matrix.working_dir }}/openwrt/.ccache
           key: ccache-${{ matrix.working_dir }}-${{ hashFiles(format('{0}/.config', matrix.working_dir)) }}
@@ -158,6 +158,7 @@ jobs:
     needs:
       - build
     permissions:
+      actions: read
       contents: write
     if: github.event_name == 'release' && github.event.action == 'published'
     steps:
