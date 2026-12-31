@@ -2,22 +2,16 @@ name: Build OpenWrt Firmware
 
 on:
   workflow_dispatch:
-  repository_dispatch:
-    types:
-      - updated
   release:
     types:
       - published
-  push:
-    branches:
-      - main
   pull_request:
     branches:
       - main
 
 env:
   REPO: coolsnowwolf/lede
-  REPO_BRANCH: master
+  REPO_BRANCH: master               # 每次构建均使用主线分支
   FEEDS_CONF: feeds.conf.default
   CONFIG_FILE: .config
   UPLOAD_BIN: false
@@ -83,14 +77,6 @@ jobs:
           key: ccache-${{ matrix.working_dir }}-${{ hashFiles(format('{0}/.config', matrix.working_dir)) }}
           restore-keys: |
             ccache-${{ matrix.working_dir }}-
-
-      - name: Cache downloads
-        uses: actions/cache@v4
-        with:
-          path: ${{ matrix.working_dir }}/openwrt/dl
-          key: dl-${{ matrix.working_dir }}-${{ hashFiles(format('{0}/.config', matrix.working_dir)) }}
-          restore-keys: |
-            dl-${{ matrix.working_dir }}-
 
       - name: Load custom feeds
         run: |
