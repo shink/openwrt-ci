@@ -4,11 +4,11 @@ Automatically compile [Lean's OpenWrt](https://github.com/coolsnowwolf/lede) bas
 
 ## Device
 
-|           Device           |                                                                              Status                                                                               |
-| :------------------------: | :---------------------------------------------------------------------------------------------------------------------------------------------------------------: |
-|  [PHICOMM K2](phicomm-k2)  |  [![](https://github.com/shink/openwrt-ci/workflows/Build%20for%20PHICOMM%20K2/badge.svg)](https://github.com/shink/openwrt-ci/actions/workflows/phicomm-k2.yml)  |
-| [PHICOMM K2P](phicomm-k2p) | [![](https://github.com/shink/openwrt-ci/workflows/Build%20for%20PHICOMM%20K2P/badge.svg)](https://github.com/shink/openwrt-ci/actions/workflows/phicomm-k2p.yml) |
-|      [X86_64](x86_64)      |  [![](https://github.com/shink/openwrt-ci/workflows/Build%20for%20X86_64%20Devices/badge.svg)](https://github.com/shink/openwrt-ci/actions/workflows/x86_64.yml)  |
+[![](https://github.com/shink/openwrt-ci/workflows/Build%20OpenWrt%20Firmware/badge.svg)](https://github.com/shink/openwrt-ci/actions/workflows/build.yml)
+
+- [PHICOMM K2](phicomm-k2)
+- [PHICOMM K2P](phicomm-k2p)
+- [X86_64](x86_64)
 
 ## Thanks
 
@@ -22,7 +22,9 @@ Automatically compile [Lean's OpenWrt](https://github.com/coolsnowwolf/lede) bas
 
 - [fw876/helloworld](https://github.com/fw876/helloworld)
 
-- [xiaorouji/openwrt-passwall](https://github.com/xiaorouji/openwrt-passwall)
+- [Openwrt-Passwall/openwrt-passwall](https://github.com/Openwrt-Passwall/openwrt-passwall)
+
+- [Openwrt-Passwall/openwrt-passwall2](https://github.com/Openwrt-Passwall/openwrt-passwall2)
 
 - [vernesong/OpenClash](https://github.com/vernesong/OpenClash)
 

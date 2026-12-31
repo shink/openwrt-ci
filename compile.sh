@@ -22,8 +22,8 @@ cd "$1" || exit
 
 echo -e -------- "${cyan}Installing dependencies${none}" --------
 sudo apt update
-sudo apt install -y build-essential asciidoc binutils bzip2 gawk gettext git libncurses5-dev libz-dev patch python3 python2.7 unzip \
-  zlib1g-dev lib32gcc1 libc6-dev-i386 subversion flex node-uglify git-core gcc-multilib p7zip p7zip-full msmtp libssl-dev texinfo libglib2.0-dev \
+sudo apt install -y build-essential asciidoc binutils bzip2 gawk gettext git libncurses-dev libz-dev patch python3 unzip \
+  zlib1g-dev lib32gcc-s1 libc6-dev-i386 subversion flex uglifyjs gcc-multilib p7zip p7zip-full msmtp libssl-dev texinfo libglib2.0-dev \
   xmlto qemu-utils upx upx-ucl libelf-dev autoconf automake libtool autopoint device-tree-compiler g++-multilib antlr3 gperf wget curl swig rsync
 
 if [ ! -d lede ]; then
